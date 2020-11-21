@@ -1,0 +1,87 @@
+## Model
+
+---
+
+### Creating your first model
+
+---
+
+The boilerplate code for a model looks like this
+
+```typescript
+import { Model, column, primaryKey } from "@lib/Model";
+export default class Users extends Model {
+    @column // Sets the id property to a column
+    @primaryKey // Sets this column to a primary key
+    public id: number;
+    @column
+    public name: string;
+
+    tableName = "users"; // IMPORTANT: tablename must be set
+
+    constructor(id?: number, name?: string) {
+        super();
+        this.id = id;
+        this.name = name;
+    }
+}
+```
+
+When defining a model it's important to define the table columns with the decorator @column which is imported from the model file. You also need to set the primary key decorator which for at least one column but you can set it for multiple columns. The primary key decorator is imported from the model file and looks like this @primaryKey. The primary key is used when saving and updating the database.
+
+### CRUD
+
+---
+
+For all these examples I am gonna use the model shown in the example above
+
+#### CREATE
+
+If you wish to create a new model simply create a new object of the the class that extends the Model base class and assign properties and then run save. Example below
+
+```typescript
+const user = new Users(); // User is an class that extends the base class Model
+user.name = "A name"; // Setting a property
+await user.save(); // .save() returns a promise
+
+// You can assign the property in whatever way you want as long as they are assigned before running .save()
+// Properties not assigned will not be included in the INSERT statement and will default to what is declared in the SQL database
+
+// You can assign the properties in an constructor like this
+const user = new User(undefined, "A name");
+await user.save();
+```
+
+#### READ
+
+When you wanna fetch a row from the database after a filter you do the following.
+
+```typescript
+// Fetching many rows
+const filter: Users = new Users();
+filter.name = "Hugo";
+const rows: Array<Users> = Users.getManyRowsByFilter<Users>(filter);
+
+// You should generally only fetch many if you believe that the result from the database will otherwise use getSingleRowByFilter because it is faster.
+const filter: Users = new Users();
+filter.id = 1; // The id is the primary key so only one row will have that id
+const user: Users = Users.getSingleRowByFilter<Users>(filter);
+```
+
+#### UPDATE
+
+To update a row combine read capabilities and save capabilities.
+
+Example:
+
+```typescript
+const filter: Users = new Users();
+filter.id = 1;
+const user: Users = Users.getSingleRowByFilter<Users>(filter);
+user.name = "John Doe";
+await user.save();
+```
+
+### Relationships
+
+---
