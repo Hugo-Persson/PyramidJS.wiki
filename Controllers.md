@@ -39,36 +39,7 @@ export default class Users extends Controller {
     }
 }
 ```
-## Request object
----
-The request object is defined in the Controller and can be accessed with 
-```typescript
-this.req
-``` 
-### Properties
-### Query string
-Query strings are parsed and stored in the property queryStrings
-```typescript
-// for the path /Dashboard/doSomething?name=Hugo&age=18
-console.log(this.req.queryStrings);
-// Would output
-{
-    name:"Hugo",
-    age:"18"
-}
-```
-#### Params
-Params are parsed by the pattern: /name/value/ meaning that if you would like to pass the id and name for a user you would use the following path 
-/Dashboard/doSomething/name/Hugo/id/4.
-```typescript
-// for the path /Dashboard/doSomething/name/Hugo/id/4 
-console.log(this.req.params);
-// Would output
-{
-    name:"Hugo",
-    age:"18"
-}
-```
+
 
 ## Response object
 ---
