@@ -1,10 +1,10 @@
 # Request object
 ---
-The request object is a property of the Controller and the object can be accessed by any class that extends Controller with:
+The request object is a property of the Controller base class and the object can be accessed by any class that extends Controller with:
 ```typescript
 this.req
 ``` 
-The request object expose all information about the request from the user. 
+The request object expose all information about the request from the user. The Request class extends the nodejs http.ServerListener
 ## Properties
 ### Query string
 Query strings are parsed and stored in the property queryStrings
