@@ -85,3 +85,25 @@ await user.save();
 ### Relationships
 
 ---
+You have three types of relationships you can utilize, below I will explain them in detail. 
+
+The structure for relationships is that every model has an public get function that relates to the related model. So for an example I am going to demonstrate how you could use oneToMany relationships and oneToOne relationship when you have an User model that have an relationship with Messages. Messages has the forreign key userId that related to the User model primary key id.
+
+The user model can then have the following get function to link them together, using oneToMany relationship
+
+```typescript
+public get messages(): Promise<Array<Message>> {
+    return this.oneToMany<Message>(Message, "id", "userId");
+}
+
+// This you can later get messages if you have an user object as follows
+const messages = await user.messages;
+```
+
+
+#### oneToMany()
+One to many is used when 
+
+#### oneToOne()
+
+#### manyToMany()
