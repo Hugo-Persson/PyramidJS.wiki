@@ -122,3 +122,24 @@ public get user(): Promise<User> {
 // This you can later get messages if you have an user object as follows
 const messages = await user.messages;
 ```
+
+## Sync models with DB - BETA
+PyramidJS comes with a script designed to sync the models you have created in PyrmidJS with your database. After creating some models you can run 
+```bash
+ts-node SyncModelsWithDB.ts  
+```
+**Note you need to have ts-node installed**
+
+You will be prompted with the querys needed to be run to sync your models with db. If you choose to execute the querys the script will execute the querys for you. 
+
+If you wish to use this feature you need to add the decorator @additionalProperties to all columns, here is an example
+
+```typescript
+@additionalProperties({
+    type: "INT(8)",
+    notNull: true,
+    autoIncrement: true,
+})
+public id: number;
+```
+You need to set the type property, here you could also add additional SQL column params. The notNull property and autoIncrement are optional. 
