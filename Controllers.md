@@ -1,5 +1,4 @@
-# Controllers
-
+# General info
 ---
 
 Every controller should be placed inside the controller directory and the filename should be parsedPath+"Controller" so for example the path /Dashboard/something would lead to a a file in the Controller directory with the name DashboardController.ts. In the file a class that extends Controller should be exported as default. The name of the class is irrelevant
@@ -49,4 +48,16 @@ export default class Users extends Controller {
     }
 }
 ```
+## setTokenData
+setTokenData takes two  required arguments and two optional argument
+
+**name** is the key for the token and will be used if the token should be retrieved.
+**value** is the value stored in the token
+**assignmentMethod** declares what will happen if a token already exists with the provided name. Three options are possible
+1. renew - Data will be merged with Object.assign(oldData, newData) and the expiration time will be updated to the provided expiration time
+1. append- Same as renew but the expiration time from the old token will be kept
+1. overwrite - Token will be overwritten with new data and expiration time. 
+
+**expiration** number of seconds until the token expires, will be session based if no value is provided
+
 
